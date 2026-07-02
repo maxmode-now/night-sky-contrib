@@ -1,0 +1,21 @@
+{
+  "name": "night-sky-contrib",
+  "version": "0.1.0",
+  "description": "Your GitHub contributions as a living night sky — stars, constellations, real moon phase, and aurora.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node src/index.js --fixture fixtures/sample-data.json --out demo/night-sky-demo.svg && node src/index.js --fixture fixtures/sample-data.json --theme dawn --out demo/night-sky-demo-dawn.svg && node src/index.js --fixture fixtures/sample-data.json --theme city --out demo/night-sky-demo-city.svg"
+  },
+  "keywords": [
+    "github-profile",
+    "svg",
+    "contribution-graph",
+    "github-actions",
+    "night-sky"
+  ],
+  "license": "MIT"
+}

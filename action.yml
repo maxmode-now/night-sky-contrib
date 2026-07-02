@@ -1,0 +1,34 @@
+name: Night Sky Contrib
+description: Draw your GitHub contributions of the last 30 days as an animated night sky SVG
+author: night-sky-contrib
+branding:
+  icon: star
+  color: purple
+
+inputs:
+  github_token:
+    description: Token used to read your contribution data (the default workflow token works)
+    default: ${{ github.token }}
+  username:
+    description: GitHub login to draw the sky for
+    default: ${{ github.repository_owner }}
+  theme:
+    description: Color theme, "night" or "dawn"
+    default: night
+  output:
+    description: Path of the SVG file to write
+    default: night-sky.svg
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 20
+    - shell: bash
+      env:
+        GITHUB_TOKEN: ${{ inputs.github_token }}
+        NS_USERNAME: ${{ inputs.username }}
+        NS_THEME: ${{ inputs.theme }}
+        NS_OUTPUT: ${{ inputs.output }}
+      run: node "$GITHUB_ACTION_PATH/src/index.js"
